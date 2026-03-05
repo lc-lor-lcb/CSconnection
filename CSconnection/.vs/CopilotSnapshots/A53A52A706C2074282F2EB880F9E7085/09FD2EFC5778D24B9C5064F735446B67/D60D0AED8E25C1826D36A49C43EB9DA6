@@ -1,0 +1,114 @@
+﻿using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Windows.Forms;
+
+namespace CSconnection
+{
+    public partial class Form1 : Form
+    {
+        // 既定の接続文字列。必要に応じて変更してください。
+        private readonly string _connectionString = "Server=localhost;Database=connectiontest;Trusted_Connection=True;Encrypt=True;TrustServerCertificate=True;";
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                EnsureTableExists();
+                LoadData();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"初期読み込みに失敗しました:\n{ex.Message}", "エラー", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void EnsureTableExists()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            conn.Open();
+            var cmd = conn.CreateCommand();
+            cmd.CommandText = @"
+IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'People')
+BEGIN
+    CREATE TABLE People (
+        Id INT IDENTITY(1,1) PRIMARY KEY,
+        Name NVARCHAR(200) NOT NULL
+    );
+END";
+            cmd.ExecuteNonQuery();
+        }
+
+        private void LoadData()
+        {
+            using var conn = new SqlConnection(_connectionString);
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT Id, Name FROM People ORDER BY Id";
+            var dt = new DataTable();
+            using var da = new SqlDataAdapter(cmd);
+            da.Fill(dt);
+            dataGridView1.DataSource = dt;
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void add_Click(object sender, EventArgs e)
+        {
+            var name = nametextBox.Text?.Trim();
+            if (string.IsNullOrEmpty(name))
+            {
+                MessageBox.Show("名前を入力してください。", "入力エラー", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                using var conn = new SqlConnection(_connectionString);
+                conn.Open();
+                using var cmd = conn.CreateCommand();
+                cmd.CommandText = "INSERT INTO People (Name) VALUES (@name)";
+                cmd.Parameters.AddWithValue("@name", name);
+                cmd.ExecuteNonQuery();
+                LoadData();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"追加に失敗しました:\n{ex.Message}", "エラー", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void remove_Click(object sender, EventArgs e)
+        {
+            var id = (int)this.id.Value;
+            try
+            {
+                using var conn = new SqlConnection(_connectionString);
+                conn.Open();
+                using var cmd = conn.CreateCommand();
+                cmd.CommandText = "DELETE FROM People WHERE Id = @id";
+                cmd.Parameters.AddWithValue("@id", id);
+                var rows = cmd.ExecuteNonQuery();
+                if (rows == 0)
+                {
+                    MessageBox.Show("指定したIDのデータは存在しません。", "情報", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                LoadData();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"削除に失敗しました:\n{ex.Message}", "エラー", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+}
