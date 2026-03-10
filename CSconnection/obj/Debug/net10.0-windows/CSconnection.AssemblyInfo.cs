@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CSconnection")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+380fd1bd5c8f5e6c2d8561e1ef8fc3c568fed597")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+53d864b7c9fe125edb8edd5f6786a7dc6a1eadbd")]
 [assembly: System.Reflection.AssemblyProductAttribute("CSconnection")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CSconnection")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

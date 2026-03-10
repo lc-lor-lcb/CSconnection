@@ -70,6 +70,7 @@
             id.Location = new Point(645, 401);
             id.Name = "id";
             id.Size = new Size(120, 23);
+            id.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
             id.TabIndex = 5;
             // 
             // remove

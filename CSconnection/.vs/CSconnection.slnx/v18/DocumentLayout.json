@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\tsumu\\gittype\\CSconnection\\CSconnection\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{9B70F9E5-C4E2-EB3E-D639-64167423F0D7}|CSconnection.csproj|c:\\users\\tsumu\\gittype\\csconnection\\csconnection\\csconnection.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{9B70F9E5-C4E2-EB3E-D639-64167423F0D7}|CSconnection.csproj|solutionrelative:csconnection.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{9B70F9E5-C4E2-EB3E-D639-64167423F0D7}|CSconnection.csproj|c:\\users\\tsumu\\gittype\\csconnection\\csconnection\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9B70F9E5-C4E2-EB3E-D639-64167423F0D7}|CSconnection.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -23,25 +27,38 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "CSconnection",
+              "DocumentMoniker": "C:\\Users\\tsumu\\gittype\\CSconnection\\CSconnection\\CSconnection.csproj",
+              "RelativeDocumentMoniker": "CSconnection.csproj",
+              "ToolTip": "C:\\Users\\tsumu\\gittype\\CSconnection\\CSconnection\\CSconnection.csproj",
+              "RelativeToolTip": "CSconnection.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-10T08:18:03.377Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "Form1.cs",
               "DocumentMoniker": "C:\\Users\\tsumu\\gittype\\CSconnection\\CSconnection\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
               "ToolTip": "C:\\Users\\tsumu\\gittype\\CSconnection\\CSconnection\\Form1.cs",
               "RelativeToolTip": "Form1.cs",
-              "ViewState": "AgIAAF8AAAAAAAAAAAAkwGcAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-05T05:41:44.655Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Form1.Designer.cs",
               "DocumentMoniker": "C:\\Users\\tsumu\\gittype\\CSconnection\\CSconnection\\Form1.Designer.cs",
               "RelativeDocumentMoniker": "Form1.Designer.cs",
               "ToolTip": "C:\\Users\\tsumu\\gittype\\CSconnection\\CSconnection\\Form1.Designer.cs",
               "RelativeToolTip": "Form1.Designer.cs",
-              "ViewState": "AgIAABoAAAAAAAAAAAAlwA0AAAArAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-05T04:12:50.059Z",
               "EditorCaption": ""
